@@ -46,14 +46,14 @@ jupyter notebook 803_Project.ipynb
 
 ## Experiment Results
 
-The embedded notebook results use 100,000 shots for the noisy simulation and a circuit model with independent one-qubit, two-qubit, reset, and measurement noise at `1e-3`.
+The table shows the notebook's currently saved output from one 100,000-shot run with independent one-qubit, two-qubit, reset, and measurement noise at `1e-3`. Rates are rounded to one decimal place; rerunning the simulation can produce slightly different values.
 
 | Basis | Detector-round rate | Raw logical-error rate | BP-OSD logical-error rate |
 |---|---:|---:|---:|
-| Z | 37.32% | 13.73% | 4.98% |
-| X | 41.33% | 17.19% | 5.45% |
+| Z | 37.3% | 13.5% | 5.0% |
+| X | 41.1% | 17.1% | 5.7% |
 
-The detector-round rate is the fraction of shots with at least one detector firing; it is not the logical-error rate. The raw and BP-OSD columns report logical-observable failures before and after decoding, respectively. These values describe the current notebook configuration and are not general guarantees for other code parameters or noise models.
+The detector-round rate is the fraction of shots with at least one detector firing; it is not the logical-error rate. The raw and BP-OSD columns report logical-observable failures before and after decoding, respectively. These results describe this particular notebook configuration and run, not general guarantees for other code parameters or noise models.
 
 ### Interpreting the X/Z difference
 
