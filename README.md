@@ -64,7 +64,6 @@ There is a circuit-level asymmetry in the current experiment. For X-basis prepar
 ## Repository Files
 
 - [`803_Project.ipynb`](803_Project.ipynb) - main implementation and experiment.
-- [`Untitled3.ipynb`](Untitled3.ipynb) - additional or earlier notebook work.
 
 ## Modifying the Experiment
 
