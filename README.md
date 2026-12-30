@@ -40,7 +40,7 @@ Open the notebook with the Colab badge above and run the cells from top to botto
 ```bash
 git clone https://github.com/rezm1r/803-Project-BB-Codes.git
 cd 803-Project-BB-Codes
-python -m pip install numpy galois stim pymatching ldpc
+python -m pip install numpy galois stim pymatching ldpc jupyter
 jupyter notebook 803_Project.ipynb
 ```
 
@@ -53,7 +53,13 @@ The embedded notebook results use 100,000 shots for the noisy simulation and a c
 | Z | 37.32% | 13.73% | 4.98% |
 | X | 41.33% | 17.19% | 5.45% |
 
-These values describe the current notebook configuration and are not general guarantees for other code parameters or noise models.
+The detector-round rate is the fraction of shots with at least one detector firing; it is not the logical-error rate. The raw and BP-OSD columns report logical-observable failures before and after decoding, respectively. These values describe the current notebook configuration and are not general guarantees for other code parameters or noise models.
+
+### Interpreting the X/Z difference
+
+The BB construction is designed with an X/Z exchange symmetry: the generator terms are coordinate-swapped, and the fold permutation swaps the two blocks while negating the cyclic coordinates. The differing rates above therefore should not, by themselves, be read as evidence that the code intrinsically has worse X- or Z-error performance.
+
+There is a circuit-level asymmetry in the current experiment. For X-basis preparation, `build_circuit("X")` applies a Hadamard to every data qubit after reset. The noise-insertion function adds one-qubit depolarizing noise after each Hadamard, so this branch receives an extra noisy gate layer that the Z-preparation branch does not. This can contribute to the higher X-basis rates. The comparison is valid for the two circuits as currently modeled, but it is not a like-for-like test of X/Z performance under matched preparation noise. For that comparison, use matched basis-preparation noise (for example, an `RX` reset for X-basis preparation with the corresponding reset-noise model), then rerun the experiment and replace the table with the new results.
 
 ## Repository Files
 
