@@ -14,6 +14,7 @@ The main notebook, [`803_Project.ipynb`](803_Project.ipynb), implements the foll
 - Searches for an involutive qubit permutation that exchanges X- and Z-type stabilizer rowspaces.
 - Applies a fold-transversal Hadamard operation to the encoded BB-code state: paired qubits are connected by `SWAP` gates for the block/coordinate permutation, followed by `H` on every data qubit.
 - Runs a stabilizer measurement round both before and after the fold H and compares the resulting cross-fold syndrome and logical-observable outcomes.
+- Searches logical-operator cosets to obtain upper bounds on the code distance.
 - Builds noise-free and noisy Stim circuits for Z- and X-basis preparation.
 - Samples detector outcomes and logical observables.
 - Uses `ldpc.BpOsdDecoder` to estimate the BP-OSD logical error rate.
