@@ -1,6 +1,6 @@
 # 803-Project-BB-Codes
 
-An experimental implementation of a symmetric bivariate bicycle (BB) quantum error-correcting code. The notebook builds the parity-check matrices, tests transversal Hadamard-compatible qubit permutations, constructs Stim circuits, and evaluates circuit noise with BP-OSD decoding.
+An experimental implementation of a symmetric bivariate bicycle (BB) quantum error-correcting code with a fold-transversal Hadamard experiment. The notebook builds the parity-check matrices, verifies a fold permutation that exchanges X- and Z-type stabilizers, constructs Stim circuits, applies the fold-transversal H gate to the 98 data qubits, and evaluates circuit noise with stabilizer measurements and BP-OSD decoding.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rezm1r/803-Project-BB-Codes/blob/main/803_Project.ipynb)
 
@@ -11,10 +11,25 @@ The main notebook, [`803_Project.ipynb`](803_Project.ipynb), implements the foll
 - Constructs a symmetric BB code with block length `l = 7` and terms `(1,0)`, `(0,3)`, and `(0,4)`.
 - Builds the X and Z parity-check matrices, each with shape `(49, 98)`.
 - Verifies the code parameters: 98 physical qubits and 6 logical qubits.
-- Searches for valid involutive qubit permutations for transversal folding.
+- Searches for an involutive qubit permutation that exchanges X- and Z-type stabilizer rowspaces.
+- Applies a fold-transversal Hadamard operation to the encoded BB-code state: paired qubits are connected by `SWAP` gates for the block/coordinate permutation, followed by `H` on every data qubit.
+- Runs a stabilizer measurement round both before and after the fold H and compares the resulting cross-fold syndrome and logical-observable outcomes.
 - Builds noise-free and noisy Stim circuits for Z- and X-basis preparation.
 - Samples detector outcomes and logical observables.
 - Uses `ldpc.BpOsdDecoder` to estimate the BP-OSD logical error rate.
+
+## Fold-Transversal H on the BB Code
+
+The experiment implements the fold-transversal operation directly on top of the `[[98,6,?]]` symmetric BB code:
+
+1. Prepare the 98 data qubits in the selected Z or X basis and perform one syndrome round.
+2. Apply the fold permutation with `SWAP` gates and then apply `H` to every data qubit.
+3. Perform a syndrome round after the fold H.
+4. Construct cross-fold detectors and final logical observables to sample whether errors or decoding predictions differ from the ideal logical outcome.
+
+The permutation and H gate are applied to the encoded data-qubit state; they are not performed on the parity-check matrices as a substitute for circuit execution.
+
+**This is currently a post-selection/QEC-style sampling experiment, not an actively corrected fault-tolerant QEC cycle.** The pre- and post-fold stabilizer outcomes are used to define detectors and evaluate or decode logical errors, but the circuit does not apply a real-time Pauli correction between syndrome rounds. It also uses one syndrome round on each side of the fold rather than repeated temporal rounds.
 
 ## Requirements
 
