@@ -18,6 +18,7 @@ The main notebook, [`803_Project.ipynb`](803_Project.ipynb), implements the foll
 - Builds noise-free and noisy Stim circuits for Z- and X-basis preparation.
 - Samples detector outcomes and logical observables.
 - Uses `ldpc.BpOsdDecoder` to estimate the BP-OSD logical error rate.
+- Searches non-zero logical combinations and stabilizer-equivalent representatives to estimate distance upper bounds; for the configured code, the notebook finds `d_Z <= 12`, `d_X <= 12`, and therefore `d <= 12`.
 
 ## Fold-Transversal H on the BB Code
 
@@ -62,12 +63,12 @@ jupyter notebook 803_Project.ipynb
 
 ## Experiment Results
 
-The table shows the notebook's currently saved output from one 100,000-shot run with independent one-qubit, two-qubit, reset, and measurement noise at `1e-3`. Rates are rounded to one decimal place; rerunning the simulation can produce slightly different values.
+The table shows the notebook's currently saved output from one 100,000-shot run with independent one-qubit, two-qubit, reset, and measurement noise at `1e-3`. The rates below match the notebook output exactly; rerunning the simulation can produce slightly different values.
 
 | Basis | Detector-round rate | Raw logical-error rate | BP-OSD logical-error rate |
 |---|---:|---:|---:|
-| Z | 37.3% | 13.5% | 5.0% |
-| X | 41.1% | 17.1% | 5.7% |
+| Z | 37.18% | 13.54% | 5.03% |
+| X | 41.01% | 17.23% | 5.74% |
 
 The detector-round rate is the fraction of shots with at least one detector firing; it is not the logical-error rate. The raw and BP-OSD columns report logical-observable failures before and after decoding, respectively. These results describe this particular notebook configuration and run, not general guarantees for other code parameters or noise models.
 
